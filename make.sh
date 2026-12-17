@@ -207,6 +207,15 @@ mkdir -p "$GITHUB_WORKSPACE"/images
 \cp -rf "$GITHUB_WORKSPACE"/files/common/* "$GITHUB_WORKSPACE"/images/
 echo "处理build.prop"
 cat "$GITHUB_WORKSPACE"/files/build.prop >> "$GITHUB_WORKSPACE"/images/mi_ext/etc/build.prop
+#关闭AI键快捷方式
+echo -e "${Red}- 开始关闭AI键快捷方式${NC}"
+device_features_xml="$GITHUB_WORKSPACE"/images/mi_ext/product/etc/cust_features/device_features.xml
+if [ -f "$device_features_xml" ] && grep -qF '<bool name="input_shortcut_support_ai_key">true</bool>' "$device_features_xml"; then
+    sed -i 's#<bool name="input_shortcut_support_ai_key">true</bool>#<bool name="input_shortcut_support_ai_key">false</bool>#' "$device_features_xml"
+    echo -e "${Green}- 已将input_shortcut_support_ai_key设置为false${NC}"
+else
+    echo -e "${Yellow}- 跳过: 未找到相关内容${NC}"
+fi
 End_Time 功能修复
 ### 功能修复结束
 
