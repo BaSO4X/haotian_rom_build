@@ -187,6 +187,12 @@
     <integer name="type_mqs_finger_record">3</integer>
     <!-- wheter the device support widevine l1, 1: support, 2: ota_support -->
     <integer name="support_widevine_l1">1</integer>
+    <!-- Whether support limit QRCode brightness -->
+    <bool name="support_limit_QRCode_brightness">true</bool>
+    <!--  whether support night wakeup mode  -->
+    <bool name="support_night_wakeup_mode">true</bool>
+    <!--  whether support night wakeup mode setting  -->
+    <bool name="support_night_wakeup_mode_setting">false</bool>
 <!-- Framework END -->
 
 <!-- Performance BEGIN -->
@@ -548,6 +554,9 @@
         <item>com.snapchat.android</item>
         <item>com.xhey.xcamera</item>
         <item>com.ss.android.ugc.aweme.lite</item>
+        <!-- MIUI ADD: Camera_MIUICameraFrame -->
+        <item>com.miui.powerinsight</item>
+        <!-- END Camera_MIUICameraFrame -->
     </string-array>
     <!--These app can only access physical camera -->
     <string-array name="camera_hide_logical_package_list">
@@ -798,12 +807,6 @@
     <!-- Do not enable this feature on other devices, except shennong -->
     <!-- Whether support backlight animation when manually slidle the brightness bar -->
     <bool name="support_manual_dimming">true</bool>
-
-    <!-- Whether support manual brightness boost -->
-    <bool name="support_manual_brightness_boost">true</bool>
-
-    <!-- Whether support dynamic brightness range -->
-    <bool name="support_dynamic_brightness_range">true</bool>
 <!-- Unkonwn properties END(not exist in the code) -->
 
 <!--  gallery setting  -->
@@ -841,11 +844,17 @@
     <!-- END Adapt_MIUIAdaptFrame -->
     <!-- open keep tp_idle in dim state featrue -->
     <bool name="support_idle_dim">true</bool>
-    
+        
 <!-- default rhythmic eyecare mode -->
     <integer name="default_eyecare_mode">2</integer>
 <!-- Whether UI show Xiaomi Qingshan Eyecare -->
     <bool name="support_qingshan_eyecare">true</bool>
 <!-- Whether rhythmic mode 2.0 supported by phone -->
     <bool name="is_rhythmic_mode_v2_supported">true</bool> 
+     <!-- Whether night wakeup mode setting is supported -->
+    <bool name="support_night_wakeup_mode_setting">true</bool>
+    <!-- Whether to enable the eyecare wave render effect -->
+    <bool name="enable_eyecare_wave_render">true</bool>
+    <!-- Whether the blue light spectrum can be read from hardware sensor -->
+    <bool name="support_blue_spectrum_hardware_read">true</bool>
 </features>
