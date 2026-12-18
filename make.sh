@@ -200,6 +200,7 @@ rm -rf "$GITHUB_WORKSPACE"/images/product/data-app/MiRadio
 rm -rf "$GITHUB_WORKSPACE"/images/product/data-app/TinyGame
 rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MiniGameService
 rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MIUIBrowser
+rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MiuiCamera
 echo "精简apk完成"
 echo "当前机型为 $model"
 echo "正在复制文件..."
@@ -207,6 +208,16 @@ mkdir -p "$GITHUB_WORKSPACE"/images
 \cp -rf "$GITHUB_WORKSPACE"/files/common/* "$GITHUB_WORKSPACE"/images/
 echo "处理build.prop"
 cat "$GITHUB_WORKSPACE"/files/build.prop >> "$GITHUB_WORKSPACE"/images/mi_ext/etc/build.prop
+echo "开始修复人脸识别"
+mkdir -p "$GITHUB_WORKSPACE"/images/product/priv-app/MiuiCamera "$GITHUB_WORKSPACE"/images/product/firmware/vm-system
+echo "/product/firmware u:object_r:system_file:s0" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_file_contexts
+echo "/product/firmware/vm-system u:object_r:vendor_vm_qti_system_file:s0" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_file_contexts
+echo "/product/firmware/vm-system/system\.img u:object_r:vendor_vm_qti_system_file:s0" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_file_contexts
+echo "product/firmware 0 0 0755" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_fs_config
+echo "product/firmware/vm-system 0 0 0755" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_fs_config
+echo "product/firmware/vm-system/system.img 0 0 0644" | sudo tee -a "$GITHUB_WORKSPACE"/images/config/product_fs_config
+curl -s https://api.github.com/repos/BaSO4X/Backup/releases/tags/15pro | grep -o 'https://[^"]*MiuiCamera\.apk' | xargs -I {} aria2c -x16 -s16 -o MiuiCamera.apk {} -d "${GITHUB_WORKSPACE}/images/product/priv-app/MiuiCamera"
+curl -s https://api.github.com/repos/BaSO4X/Backup/releases/tags/15pro | grep -o 'https://[^"]*system\.img' | xargs -I {} aria2c -x16 -s16 -o system.img {} -d "${GITHUB_WORKSPACE}/images/product/firmware/vm-system"
 #关闭AI键快捷方式
 echo -e "${Red}- 开始关闭AI键快捷方式${NC}"
 device_features_xml="$GITHUB_WORKSPACE"/images/mi_ext/product/etc/cust_features/device_features.xml
