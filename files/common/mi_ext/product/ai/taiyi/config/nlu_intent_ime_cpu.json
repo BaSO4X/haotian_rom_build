@@ -1,0 +1,23 @@
+{
+  "api" : "nlu_intent_ime",
+  "name" : "nlu_intent_ime_cpu",
+  "version" : 8,
+  "plugin" : {
+    "id" : "nlu_intent_ime_plugin",
+    "version" : 4,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.nluintentime.NluIntentImePlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "models" : [ {
+    "id" : "nlu_intent_ime_model",
+    "version" : 3,
+    "required" : true,
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  } ],
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}

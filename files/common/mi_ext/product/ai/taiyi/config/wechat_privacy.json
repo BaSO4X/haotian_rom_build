@@ -1,0 +1,16 @@
+{
+  "api" : "wechat_privacy",
+  "name" : "wechat_privacy",
+  "version" : 13,
+  "plugin" : {
+    "id" : "wechat_privacy",
+    "version" : 6,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.wechatprivacy.WechatPrivacyPlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}

@@ -1,0 +1,16 @@
+{
+  "api" : "lac",
+  "name" : "lac",
+  "version" : 11,
+  "plugin" : {
+    "id" : "lac",
+    "version" : 5,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.lac.LacPlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}

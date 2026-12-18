@@ -1,0 +1,23 @@
+{
+  "api" : "ner_travel",
+  "name" : "ner_travel_cpu",
+  "version" : 28,
+  "plugin" : {
+    "id" : "ner_travel_pligin_cpu",
+    "version" : 20,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.nertravel.NerTravelPlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "models" : [ {
+    "id" : "ner_model_travel_cpu",
+    "version" : 12,
+    "required" : true,
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  } ],
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}

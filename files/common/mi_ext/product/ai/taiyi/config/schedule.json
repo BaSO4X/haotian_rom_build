@@ -1,0 +1,16 @@
+{
+  "api" : "schedule",
+  "name" : "schedule",
+  "version" : 9,
+  "plugin" : {
+    "id" : "schedule",
+    "version" : 5,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.schedule.SchedulePlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}

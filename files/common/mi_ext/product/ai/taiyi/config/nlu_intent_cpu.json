@@ -1,0 +1,23 @@
+{
+  "api" : "nlu_intent",
+  "name" : "nlu_intent_cpu",
+  "version" : 8,
+  "plugin" : {
+    "id" : "nlu_intent_cpu",
+    "version" : 3,
+    "required" : true,
+    "entry" : "com.xiaomi.taiyi.plugin.nluintent.NluIntentPlugin",
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  },
+  "models" : [ {
+    "id" : "nlu_intent_model_cpu",
+    "version" : 2,
+    "required" : true,
+    "flag" : 0,
+    "subType" : "DEFAULT"
+  } ],
+  "disabled" : false,
+  "type" : 0,
+  "isLLM" : false
+}
