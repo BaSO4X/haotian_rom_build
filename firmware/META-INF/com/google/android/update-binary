@@ -17,7 +17,7 @@ package_extract_zstd() {
 }
 
 getVolumeKey() {
-	ui_print "- 监听音量键 按[+]选择"是" 按[-]选择"否""
+	ui_print "按[+]选择"是" 按[-]选择"否""
 	keyInfo=true
 	while $keyInfo;do
 		keyInfo=$(getevent -qlc 1 |grep KEY_VOLUME)
@@ -40,7 +40,6 @@ unzip "$ZIPFILE" bin/android/7zzs -d /tmp
 chmod -R 0755 /tmp
 ui_print " "
 ui_print "========================="
-ui_print "脚本作者：酷安@江南烟雨断桥殇"
 ui_print "ROM作者: 酷安@硫酸钡沉淀"
 ui_print "========================="
 ui_print " "
@@ -134,12 +133,12 @@ package_extract_file "images/xbl_ramdump.img" "/dev/block/bootdevice/by-name/xbl
 
 package_extract_file "images/cust.img" "/dev/block/bootdevice/by-name/cust"
 
-ui_print "- 正在刷写super分区"
+ui_print "- 刷写super"
 /tmp/bin/android/7zzs e -so "$ZIPFILE" "super.img.zst" | /tmp/bin/android/zstd -c -d >"/dev/block/bootdevice/by-name/super"
 
 
 
-ui_print "- 擦除 FRP 分区" 
+ui_print "- 擦除 FRP" 
 dd if=/dev/zero of=/dev/block/bootdevice/by-name/frp
 
 
@@ -149,5 +148,4 @@ rm -rf /data/system/package_cache/*
 ui_print " "
 ui_print " "
 ui_print "- 刷机完毕"
-ui_print " "
 exit 0
