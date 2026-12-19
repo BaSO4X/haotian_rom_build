@@ -149,11 +149,5 @@ rm -rf /data/system/package_cache/*
 ui_print " "
 ui_print " "
 ui_print "- 刷机完毕"
-ui_print "- 红色挂载报错请直接忽首次刷入需要格式化data否则不开机，若是升级直接重启系统即可"
-ui_print "- 红色挂载报错请直接忽首次刷入需要格式化data否则不开机，若是升级直接重启系统即可"
-ui_print "- 红色挂载报错请直接忽首次刷入需要格式化data否则不开机，若是升级直接重启系统即可"
-ui_print "- 详细注意事项阅读酷安帖子，若是升级直接重启系统即可"
-ui_print "- 详细注意事项阅读酷安帖子，若是升级直接重启系统即可"
-ui_print "- 详细注意事项阅读酷安帖子，若是升级直接重启系统即可"
 ui_print " "
 exit 0
