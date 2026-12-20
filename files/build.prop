@@ -42,3 +42,5 @@ dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
 dalvik.vm.background-dex2oat-cpu-set=0,1,2,3,4,5,6,7
 #不显示pwm开关
 ro.display.enable_pwm_switch=false
+#智能防窥
+ro.sf.support_privacy_shield=false
