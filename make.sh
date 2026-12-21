@@ -201,6 +201,8 @@ rm -rf "$GITHUB_WORKSPACE"/images/product/data-app/TinyGame
 rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MiniGameService
 rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MIUIBrowser
 rm -rf "$GITHUB_WORKSPACE"/images/product/priv-app/MiuiCamera
+rm -rf "$GITHUB_WORKSPACE"/images/product/pangu/system/app/NQNfcNci
+rm -rf "$GITHUB_WORKSPACE"/images/product/pangu/system/app/XMNfcNci
 rm -rf "$GITHUB_WORKSPACE"/images/mi_ext/product/ai/taiyi
 echo "精简apk完成"
 echo "当前机型为 $model"
@@ -209,6 +211,17 @@ mkdir -p "$GITHUB_WORKSPACE"/images
 \cp -rf "$GITHUB_WORKSPACE"/files/common/* "$GITHUB_WORKSPACE"/images/
 echo "处理build.prop"
 cat "$GITHUB_WORKSPACE"/files/build.prop >> "$GITHUB_WORKSPACE"/images/mi_ext/etc/build.prop
+#NFC 固件检测与补齐
+echo -e "${Red}- 开始检测 NFC 固件"
+pangu_app_dir="$GITHUB_WORKSPACE"/images/product/pangu/system/app
+nfc_src_dir="$GITHUB_WORKSPACE"/files/Nfc_st
+if [ -d "$pangu_app_dir"/Nfc_st ]; then
+    echo -e "${Green}- 已存在 $pangu_app_dir/Nfc_st，跳过复制"
+else
+    mkdir -p "$pangu_app_dir"
+    \cp -rf "$nfc_src_dir" "$pangu_app_dir"/
+    echo -e "${Green}- 已将 files/Nfc_st 复制到 images/product/pangu/system/app/"
+fi
 #关闭AI键快捷方式
 echo -e "${Red}- 开始关闭AI键快捷方式${NC}"
 device_features_xml="$GITHUB_WORKSPACE"/images/mi_ext/product/etc/cust_features/device_features.xml
